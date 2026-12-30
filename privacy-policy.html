@@ -17,6 +17,8 @@
         .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #ddd; font-size: 14px; color: #666; }
         .lang-switch { text-align: right; margin-bottom: 16px; font-size: 14px; }
         .lang-switch a { margin-left: 8px; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+        td, th { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; font-size: 15px; }
     </style>
 </head>
 <body>
@@ -26,12 +28,21 @@
 
 <a id="en"></a>
 <h1>Privacy Policy</h1>
-<p class="date">Effective date: 2026-11-07</p>
+<p class="date">Effective date: 30 December 2026</p>
 
 <p>Linka ("the App") is an English language learning application developed by Illia Sobcko ("we", "us"). This Privacy Policy describes how your information is handled when you use the App.</p>
 
 <h2>1. Summary</h2>
-<p>Linka is a privacy-first application. <strong>We do not show ads, and we do not sell or share user data.</strong> Almost all data stays on your device. The only exceptions are: (a) lesson content you choose to generate via a third-party cloud AI provider, (b) speech you record for the voice-conversation feature, which — until the offline recognizer is downloaded — is transcribed by your device's system speech service (typically Google), (c) image searches you trigger if you supply an Unsplash key, (d) technical crash reports and anonymous usage statistics, which you can turn off (see §6, §6b), (e) a copy of your learning data on our server, only if you sign in for cloud sync (see §6a), (f) a word and its meaning when the App asks our server for a picture of that word (see §3d), (g) reports you choose to send us yourself (see §6c), and (h) text you listen to in the natural voice (see §3e).</p>
+<p><strong>We do not show ads and we do not sell your data.</strong> Most of your data stays on your device. This is what leaves it, and when:</p>
+<ul>
+    <li><strong>AI requests:</strong> the text or photo you ask the AI about (§3), a word that needs a picture (§3d), text read aloud in the natural voice (§3e).</li>
+    <li><strong>Your voice:</strong> a short recording, only in exercises where the AI checks how you said something (§3a).</li>
+    <li><strong>Usage statistics:</strong> only if you agreed (§6b). They are linked to your account number and to a random install number, so they are not anonymous.</li>
+    <li><strong>Technical crash reports:</strong> you can turn them off (§6).</li>
+    <li><strong>A copy of your learning data:</strong> only if you sign in with Google (§6a).</li>
+    <li><strong>Reports</strong> you send us yourself (§6c).</li>
+</ul>
+<p>How long we keep each of these is in §7a.</p>
 
 <h2>2. Information Stored Locally on Your Device</h2>
 <ul>
@@ -41,12 +52,12 @@
     <li>API keys you provide for cloud AI services — stored in encrypted local storage (AES-256-GCM via Android Keystore)</li>
     <li>Photos you take or choose for text recognition (homework, class notes, textbook pages) — kept on your device; to read the text, the App sends the photo through our server to the AI when you are online (see §3), or reads it on-device with Google ML Kit when you are offline</li>
     <li>PDF / DOCX / PPTX / images you import for learning content — parsed locally</li>
-    <li>Voice recordings for the speaking practice / roleplay feature — see §3a below for how speech is transcribed</li>
+    <li>Your speaking practice — see §3a below for what happens to your voice</li>
     <li>Your own drawings of words («✏️ Draw it yourself») — kept only on this device, in your profile; never uploaded, synced or backed up</li>
 </ul>
 
 <h2>3. Third-Party Cloud AI Providers</h2>
-<p><strong>Without your own key (default):</strong> AI requests for text and photo recognition go through our server (Supabase, EU region), which forwards them to Google Gemini under our account and returns the answer. Our server does not store the content of your requests or the answers; it only keeps a daily request counter per account (your Google sign-in, or an anonymous session the App creates automatically) to enforce a free daily limit. Google processes the request under its Gemini API terms.</p>
+<p><strong>Without your own key (default):</strong> AI requests go through our server (Supabase, EU region), which passes them on under our account and returns the answer. Normally they go to Google (Gemini, through Google Cloud Vertex AI or the Gemini API). If Google does not answer, a text or photo request may go to OpenAI or Anthropic instead; voice recordings and read-aloud text go only to Google. Our server does not store the content of requests or answers. It records the account number, time, model, size, duration, cost and type of each request to keep the free daily limit and to prevent abuse.</p>
 <p><strong>With your own key:</strong> the App can instead connect directly to one of the following AI providers:</p>
 <ul>
     <li>Google Gemini (gemini.google.com)</li>
@@ -58,20 +69,22 @@
 <p>When you generate a lesson, exercise, hint, translation, or AI chat reply with a cloud provider:</p>
 <ul>
     <li>The text of your request (vocabulary, topic name, your input, your profile summary used for personalization) is transmitted over HTTPS — directly to the chosen provider when you use your own key, or through our server as described above.</li>
-    <li>Each provider has its own privacy policy governing retention and use of that text. We have no control over their handling.</li>
+    <li>These companies process the request for us under their terms for paid services and do not use it to train their models by default. They may keep requests and answers for a limited time to detect abuse: OpenAI and Anthropic normally up to 30 days, longer if a request breaks their rules; Google does not publish an exact period. They may process data outside your country, including in the USA.</li>
+    <li>With your own key, that provider's own privacy policy applies.</li>
     <li>We do not log or keep the content of AI requests or responses.</li>
     <li>AI requests are made only for what you start yourself. While you are in a lesson, the App may prepare its next step in advance; pictures and the spoken sound of words you saved may also be prepared in the background (see §3d, §3e).</li>
     <li><strong>What is on your screen:</strong> when you open the 🤖 AI chat from a screen, the App adds a short description of what you have open so the AI can help with it — for example the word on the card and your translation, the topic of the exercise, the phrase in a story lesson, or the summary of the class notes you are viewing (up to about 1,500 characters). It never sends a screenshot. The chat shows this as a label above the conversation; close the label and it is no longer sent.</li>
     <li>You can switch to the on-device provider at any time (see §4) — no data leaves your device in that mode.</li>
 </ul>
 
-<h2>3a. Voice Input (Speech Recognition)</h2>
-<p>The speaking-practice and roleplay features let you answer by speaking. Microphone audio is used <strong>only while you are actively in a voice exercise</strong>, and is never stored or uploaded by us.</p>
+<h2>3a. Your Voice</h2>
+<p>The App listens <strong>only during a voice exercise that you started</strong>. In the hands-free lesson it also listens with the screen off, until the lesson ends or you stop it; a notification is shown all that time. What happens to the sound depends on the exercise:</p>
 <ul>
-    <li><strong>Offline recognizer (default once available):</strong> the App downloads a small open-source Vosk speech model (~40 MB) once, from alphacephei.com, and after that all speech recognition happens entirely on your device. No audio leaves the device.</li>
-    <li><strong>System recognizer (fallback):</strong> before the offline model finishes downloading, the App uses your device's built-in speech-to-text service (on most phones this is Google's). In that case the audio is processed by that system service under its own privacy policy. We never receive or store the audio.</li>
-    <li>Recognition only runs when you start a voice exercise, and stops when it ends.</li>
+    <li><strong>The AI checks how you said it</strong> (shadowing, the pronunciation clinic, «say it again» after a dialogue, the hands-free lesson; only with internet): the App records one short answer and sends the recording through our server to Google Gemini together with the text you were meant to say. Our server does not store the recording. Google may keep it for a limited time, as described in §3. The result (which words were right) stays in the App.</li>
+    <li><strong>Turning speech into text, offline recognizer:</strong> the App downloads a small open Vosk model (~40 MB) once from alphacephei.com. The sound does not leave the device.</li>
+    <li><strong>Turning speech into text, system recognizer:</strong> until that model is downloaded, or where it is not used, the speech service of your device does it (on most phones, Google's) under its own privacy policy. We do not receive the sound.</li>
 </ul>
+<p>To avoid sending your voice to the AI, do not use those exercises, or refuse the microphone permission: the rest of the App keeps working.</p>
 
 <h2>3b. Optional Image Search (Unsplash)</h2>
 <p>If you supply your own Unsplash API key, the App may fetch an illustrative photo for a vocabulary word by sending that single word as a search term to Unsplash (api.unsplash.com) over HTTPS. Without a key, no image requests are made. We do not send any other data to Unsplash.</p>
@@ -95,9 +108,9 @@
 
 <h2>5. Permissions</h2>
 <ul>
-    <li><strong>Internet:</strong> to call the cloud AI provider you selected, to download offline models, to sync your data if you signed in (§6a) and to send crash reports (§6). To tell whether you are online, the App also opens Google's standard connectivity-check address (gstatic.com/generate_204) from time to time; nothing about you is sent with it.</li>
+    <li><strong>Internet:</strong> to call the cloud AI provider you selected, to download offline models, to sync your data if you signed in (§6a), and to send crash reports (§6) and, if you agreed, statistics (§6b). To tell whether you are online, the App also opens Google's standard connectivity-check address (gstatic.com/generate_204) from time to time; nothing about you is sent with it.</li>
     <li><strong>Camera:</strong> only for capturing photos of text (homework, class notes, textbook pages) to recognise the text — by the AI through our server when you are online, on-device by Google ML Kit when offline (see §2, §3).</li>
-    <li><strong>Microphone (Record audio):</strong> only for the speaking-practice and roleplay features, while a voice exercise is active. See §3a for how speech is transcribed.</li>
+    <li><strong>Microphone (Record audio):</strong> only during a voice exercise, including the hands-free lesson with the screen off. See §3a for where the sound goes.</li>
     <li><strong>Storage / Media images:</strong> only to read files you choose to import for learning content.</li>
     <li><strong>Notifications:</strong> for spaced-repetition reminders and lesson progress notifications scheduled by you.</li>
     <li><strong>Foreground service:</strong> required so that long-running operations (model download, lesson preload, vocabulary grouping) continue when you put the App in the background.</li>
@@ -110,21 +123,36 @@
 <ul>
     <li>Stack trace of the crash and the App's own technical log from the last minutes before it</li>
     <li>The names of the last screens you opened</li>
-    <li>Device model, Android version, App version, interface language, level and network type</li>
+    <li>Device model, Android and App version, screen size, memory, battery level, network type, language, level, chosen AI provider, and whether you are signed in</li>
     <li>A random install ID generated by the App; if you are signed in for cloud sync, also your account ID</li>
 </ul>
 <p>Crash reports do not include your vocabulary, notes, imported files, photos, API keys or profile details. The technical log is written for debugging and is not meant to hold your content, but it may occasionally include a fragment of text the App was processing at the moment of the error.</p>
-<p>Reports are used only to fix bugs and are deleted after 90 days. You can turn them off at any time in Settings → Data and privacy → Send crash reports.</p>
+<p>Reports are used only to fix bugs. You can turn them off at any time in Settings → 🔒 Data → Send crash reports. This switch does not depend on the statistics switch.</p>
 
-<h2>6b. Usage Statistics</h2>
-<p>When AI goes through our server, the App sends us a little usage information so that we can see how learners use it and what it costs to run: once a day your level, interface and learning languages, App version and device model; and short events such as «App opened» or «lesson finished» with its score and number of exercises. For each AI request the server records the model, the number of tokens, the time it took and its type (text, photo or voice) — not the content of the request or the answer. Statistics never include your texts, answers, vocabulary, notes or photos. They are linked to your account or to the anonymous session the App creates, and are turned off together with crash reports in Settings → Data and privacy → Send crash reports. During the beta the App may ask you twice (on day 3 and day 7) for a star rating and two optional short answers; they are sent only if you press «Send».</p>
+<h2>6b. Usage Statistics (only if you agree)</h2>
+<p>On first launch, or after an update, the App asks whether you want to help improve it. <strong>Until you press «Help», and if you press «Not now», no usage statistics are recorded or sent.</strong> Linka works the same either way. If you agree, we receive:</p>
+<ul>
+    <li><strong>Lessons:</strong> which lesson, story or exercise you started, finished or left and at which step; the result in per cent; how long it took; the result of the placement test; hints shown and long waits.</li>
+    <li><strong>Day totals:</strong> minutes in the App, number of visits, minutes and share of right answers per screen, and the screen you left from. We do not send the hours at which you used the App, but our server notes when each record arrives.</li>
+    <li><strong>Last time in the App:</strong> one value, overwritten about every 5 minutes while the App is open.</li>
+    <li><strong>How long and how often you learn:</strong> from these records the server counts, for your account, the days with Linka, the total minutes and the finished lessons. We look at this to see what helps people keep learning, not to choose offers for you.</li>
+    <li><strong>Your level</strong> when you agreed and about a month later.</li>
+    <li><strong>Where Linka was installed from:</strong> the campaign marks of the Google Play link you followed, if any, and the install date.</li>
+    <li><strong>Technical details:</strong> phone model, Android version, App version and updates, interface and learning language.</li>
+    <li><strong>Numbers that tie records together:</strong> your account number (your Google sign-in, or an account without a name that the App creates itself), a random install number made up by the App, and a number for each launch. They are not your phone's hardware identifiers. The install number disappears when the App is removed.</li>
+</ul>
+<p><strong>Never in statistics:</strong> your texts and answers, vocabulary, notes, conversations, voice, photos, contacts, location. We do not work out where you are from your IP address.</p>
+<p><strong>Purpose and basis:</strong> to see what teaches well, where people stop and on which phones something breaks. The basis is your consent. <strong>Change your mind any time</strong> in Settings → 🔒 Data → Help make Linka better: collection stops at once and records not yet sent are deleted from the phone. What was already sent from your account is deleted from our server at the same time, or as soon as the phone is online. Records of an account you no longer use on this phone are deleted when their 90 days end. </p>
+<p>We do not ask and do not collect statistics when the profile gives an age under 16, or in the “Learn by ear” mode.</p>
+<p><strong>Survey:</strong> during the beta the App may ask you twice (day 3 and day 7) for a star rating and two optional short answers. They are sent only if you press «Send», even if statistics are off.</p>
+<p><strong>Libraries by Google inside the App:</strong> ML Kit (reading text from photos and handwriting on the device) sends Google technical data about its own work: device model, App version, speed, errors and an install number that, according to Google, does not identify a person. Play Integrity checks with Google, before AI requests, that the App is genuine and unmodified; our server keeps the result of the last check. Neither depends on the statistics switch.</p>
 
 <h2>6c. Reports You Send Yourself</h2>
 <ul>
     <li><strong>🚩 Report an AI answer:</strong> if an AI answer looks wrong or offensive, you can report it. The report contains the reason you choose, your optional comment and the text of that AI answer. It is sent only when you press «Send».</li>
     <li><strong>🐞 Bug button (test builds only):</strong> in beta-test builds a 🐞 button lets testers send a bug report. It contains a screenshot of the screen you were on, your description, any pictures you choose to add from your gallery, and technical details (device model, Android and App version, memory, network type, App settings such as level and AI provider, the names of the last screens opened). It is sent only when you press «Send». The public release does not have this button.</li>
 </ul>
-<p>These reports are stored on our server (Supabase, EU region), used only to fix problems and improve the App, and deleted after 90 days.</p>
+<p>These reports are stored on our server (Supabase, EU region) and used only to fix problems and improve the App.</p>
 
 <h2>6a. Optional Cloud Sync (Sign in with Google)</h2>
 <p>Cloud sync is <strong>off unless you sign in</strong> on the «Account &amp; data» card at the top of Settings. If you sign in with your Google account:</p>
@@ -138,22 +166,39 @@
 
 <h2>7. Data Storage and Security</h2>
 <ul>
-    <li>User data is stored locally on your device; it is copied to the cloud only if you turn on Cloud Sync (section 6a).</li>
+    <li>Your learning data is stored on your device; it is copied to the cloud only if you turn on Cloud Sync (section 6a).</li>
     <li>API keys are encrypted with AES-256-GCM, with the encryption key held in Android Keystore (hardware-backed where supported).</li>
     <li>Android system backup is disabled — your data is never uploaded to Google Drive automatically. The only cloud copy is the opt-in Cloud Sync described in section 6a.</li>
     <li>Uninstalling the App deletes all locally stored data.</li>
 </ul>
 
-<h2>8. Children's Privacy</h2>
-<p>The App is not directed at children under 13. The interactive AI chat may produce content unsuitable for younger children. If a child uses the App, parental supervision is strongly recommended. We do not knowingly collect any personal information from children under 13.</p>
+<h2>7a. How Long We Keep Data on Our Server</h2>
+<table>
+<tr><th>Data</th><th>Kept for</th></tr>
+<tr><td>Usage statistics and survey answers</td><td>90 days, then only daily totals without account or install numbers</td></tr>
+<tr><td>Level, language, phone model, last time in the App, total days, minutes and lessons</td><td>while you use Linka, and 90 days after the last time; then only daily totals without account or install numbers</td></tr>
+<tr><td>Crash reports and reports you send yourself</td><td>90 days</td></tr>
+<tr><td>Log of AI requests (without content)</td><td>60 days, then only daily totals and costs without account numbers</td></tr>
+<tr><td>Log of picture requests, result of the App check</td><td>90 days; daily totals and costs of pictures stay, without account numbers</td></tr>
+<tr><td>Accounts without a name that the App created</td><td>deleted after about 90 days without use</td></tr>
+<tr><td>Google account and cloud copies</td><td>until you delete them</td></tr>
+<tr><td>Shared word pictures (§3d)</td><td>no time limit; not linked to you</td></tr>
+</table>
+<p>If you delete your account, the reports and the log of picture requests already on the server stay until their time in this table ends. Our hosting provider also keeps short-lived technical logs, which may contain an IP address.</p>
 
-<h2>9. Your Rights</h2>
+<h2>8. Children's Privacy</h2>
+<p>Linka is a general language-learning app and is not directed at children. The features where AI answers live (the chat, conversations, exercises made on request) are meant for people aged 18 and over: AI may produce content unsuitable for younger people. The “Learn by ear” mode works with ready-made lessons, pictures and voice, without live AI, unless the learner turns the chat on. We do not knowingly collect personal data from children under 13; if you believe a child has sent us data, write to us and we will delete it. Statistics are not collected from children (§6b).</p>
+
+<h2>9. Your Rights and Our Grounds</h2>
+<p>Illia Sobcko is responsible for your data (contact below). We rely on: your <strong>consent</strong> for statistics; the <strong>service you asked for</strong> when the AI answers, checks your voice or syncs your data; our <strong>legitimate interest</strong> in keeping the App working and preventing abuse for crash reports, limits and the App check.</p>
 <ul>
-    <li><strong>Access &amp; export:</strong> Settings → Export contains your full profile and vocabulary as a downloadable file.</li>
-    <li><strong>Deletion:</strong> Settings → Profile → Delete profile removes all local data. Uninstalling the App removes everything stored on the device. Cloud data: Settings → «Account &amp; data» → Backup → Delete from cloud, or email us.</li>
-    <li><strong>Opt-out of crash reports:</strong> Settings → Data and privacy → Send crash reports.</li>
-    <li><strong>Stop cloud AI:</strong> Switch to on-device mode in Settings → AI provider.</li>
+    <li><strong>Withdraw consent</strong> to statistics: Settings → 🔒 Data → Help make Linka better.</li>
+    <li><strong>Access &amp; export:</strong> Settings → 🔒 Data → Export data.</li>
+    <li><strong>Deletion:</strong> on the device — delete the profile or uninstall the App. On the server — Settings → Backup → Delete from cloud, or email us. If you did not sign in with Google, send us the number shown in Settings → 🔒 Data; without it we cannot tell which records are yours.</li>
+    <li><strong>Turn off crash reports:</strong> Settings → 🔒 Data → Send crash reports.</li>
+    <li>You can also ask us to correct your data, give you a copy, limit its use, or stop using it on the ground of legitimate interest. We answer within one month. You can complain to the data protection authority of your country.</li>
 </ul>
+<p><strong>Who receives data:</strong> Supabase (our server, EU region), Google (AI, sign-in, App check, ML Kit), OpenAI and Anthropic (backup AI). They work for us under their data processing terms. We give your data to no one else, unless the law requires it.</p>
 
 <h2>10. Changes to This Policy</h2>
 <p>We may update this Privacy Policy. Any changes will be posted on this page with an updated effective date. Material changes will be announced in the App.</p>
@@ -165,12 +210,21 @@
 
 <a id="uk"></a>
 <h1>Політика конфіденційності</h1>
-<p class="date">Чинна з: 2026-11-07</p>
+<p class="date">Чинна з: 30 грудня 2026</p>
 
 <p>Linka («Застосунок») — це застосунок для вивчення англійської мови, розроблений Іллею Собцко («ми»). Ця Політика описує, як обробляється ваша інформація при використанні Застосунку.</p>
 
 <h2>1. Коротко</h2>
-<p>Linka — застосунок, що ставить приватність на перше місце. <strong>Ми не показуємо рекламу і не продаємо ваші дані.</strong> Майже всі дані залишаються на вашому пристрої. Винятки: (а) контент уроків, який ви свідомо генеруєте через хмарного AI-провайдера, (б) мовлення, яке ви записуєте для голосової практики — поки не завантажиться офлайн-розпізнавач, його транскрибує системний сервіс розпізнавання мовлення вашого пристрою (зазвичай Google), (в) пошук зображень, якщо ви ввели ключ Unsplash, (г) технічні звіти про збої та анонімна статистика використання, які можна вимкнути (див. §6, §6b), (ґ) копія навчальних даних на нашому сервері — лише якщо ви увійшли для хмарної синхронізації (див. §6a), (д) слово і його значення, коли застосунок просить у нашого сервера картинку до цього слова (див. §3d), (е) звіти, які ви самі вирішили нам надіслати (див. §6c), і (є) текст, який ви слухаєте природним голосом (див. §3e).</p>
+<p><strong>Ми не показуємо рекламу і не продаємо ваші дані.</strong> Більшість даних залишається на вашому пристрої. Ось що його покидає і коли:</p>
+<ul>
+    <li><strong>Запити до AI:</strong> текст або фото, про які ви питаєте (§3), слово, до якого потрібна картинка (§3d), текст, який читається природним голосом (§3e).</li>
+    <li><strong>Ваш голос:</strong> короткий запис, лише у вправах, де AI перевіряє, як ви щось вимовили (§3a).</li>
+    <li><strong>Статистика використання:</strong> лише якщо ви погодились (§6b). Вона повʼязана з номером вашого акаунта й випадковим номером встановлення, тож не є анонімною.</li>
+    <li><strong>Технічні звіти про збої:</strong> їх можна вимкнути (§6).</li>
+    <li><strong>Копія навчальних даних:</strong> лише якщо ви увійшли через Google (§6a).</li>
+    <li><strong>Звіти,</strong> які ви надсилаєте самі (§6c).</li>
+</ul>
+<p>Скільки ми зберігаємо кожен вид даних, написано в §7a.</p>
 
 <h2>2. Дані, що зберігаються локально</h2>
 <ul>
@@ -180,12 +234,12 @@
     <li>API-ключі для хмарних AI — у зашифрованому сховищі (AES-256-GCM через Android Keystore)</li>
     <li>Фото, які ви знімаєте або обираєте, щоб розпізнати текст (домашка, конспекти, сторінки підручника), — зберігаються на пристрої; щоб прочитати текст, застосунок з інтернетом надсилає фото через наш сервер до AI (див. §3), а без інтернету читає його на пристрої через Google ML Kit</li>
     <li>PDF / DOCX / PPTX / зображення, які ви імпортуєте — парсяться локально</li>
-    <li>Голосові записи для практики мовлення / roleplay — як саме транскрибується мовлення, див. §3a нижче</li>
+    <li>Практика мовлення — що відбувається з вашим голосом, див. §3a нижче</li>
     <li>Ваші власні малюнки слів («✏️ Намалюй сам») — лише на цьому пристрої, у вашому профілі; ніколи не вивантажуються, не синхронізуються і не потрапляють у резервні копії</li>
 </ul>
 
 <h2>3. Хмарні AI-провайдери</h2>
-<p><strong>Без власного ключа (за замовчуванням):</strong> AI-запити для тексту й розпізнавання фото йдуть через наш сервер (Supabase, регіон ЄС), який передає їх у Google Gemini від нашого акаунта і повертає відповідь. Сервер не зберігає вміст запитів і відповідей; він лише рахує кількість запитів за день на акаунт (ваш вхід через Google або анонімна сесія, яку застосунок створює сам), щоб дотримати безкоштовний денний ліміт. Google обробляє запит за умовами Gemini API.</p>
+<p><strong>Без власного ключа (за замовчуванням):</strong> запити до AI йдуть через наш сервер (Supabase, регіон ЄС), який передає їх від нашого акаунта і повертає відповідь. Зазвичай вони йдуть до Google (Gemini, через Google Cloud Vertex AI або Gemini API). Якщо Google не відповідає, запит із текстом чи фото може піти до OpenAI або Anthropic; записи голосу й текст для озвучення йдуть лише до Google. Наш сервер не зберігає вміст запитів і відповідей. Він записує номер акаунта, час, модель, обсяг, тривалість, вартість і тип кожного запиту, щоб дотримати безкоштовний денний ліміт і запобігти зловживанням.</p>
 <p><strong>З власним ключем:</strong> застосунок може звертатися напряму до одного з провайдерів:</p>
 <ul>
     <li>Google Gemini</li>
@@ -197,20 +251,22 @@
 <p>Коли ви генеруєте урок, вправу, переклад, підказку або відповідь чату через хмарного провайдера:</p>
 <ul>
     <li>Текст запиту (слова, тема, ваш ввід, особистий контекст для персоналізації) передається по HTTPS — напряму до обраного провайдера, якщо ключ ваш, або через наш сервер, як описано вище.</li>
-    <li>Кожен провайдер має власну політику конфіденційності щодо збереження і використання цього тексту. Ми не контролюємо їх обробку.</li>
+    <li>Ці компанії обробляють запит для нас за умовами платних сервісів і за замовчуванням не навчають на ньому свої моделі. Вони можуть обмежений час зберігати запити й відповіді, щоб виявляти зловживання: OpenAI і Anthropic зазвичай до 30 днів, довше, якщо запит порушує їхні правила; Google точного строку не називає. Дані можуть оброблятися за межами вашої країни, зокрема у США.</li>
+    <li>Якщо ключ ваш, діє політика конфіденційності цього провайдера.</li>
     <li>Ми не логуємо і не зберігаємо вміст AI-запитів чи відповідей.</li>
     <li>AI-запити виконуються лише для того, що ви почали самі. Поки ви в занятті, застосунок може заздалегідь готувати наступний крок; картинки і звучання збережених вами слів теж можуть готуватися у фоні (див. §3d, §3e).</li>
     <li><strong>Що відкрито на екрані:</strong> коли ви відкриваєте 🤖 AI-чат з якогось екрана, застосунок додає короткий опис того, що у вас відкрито, щоб AI міг із цим допомогти, — наприклад, слово на картці і ваш переклад, тему вправи, фразу в уроці-історії або короткий зміст конспекту, який ви переглядаєте (до ~1500 символів). Знімок екрана не надсилається ніколи. Чат показує цей опис позначкою над розмовою; якщо закрити позначку, опис більше не надсилається.</li>
     <li>Ви можете перемкнутись на on-device режим (§4) — у такому разі нічого не покидає пристрій.</li>
 </ul>
 
-<h2>3a. Голосовий ввід (розпізнавання мовлення)</h2>
-<p>Практика мовлення і roleplay дозволяють відповідати голосом. Аудіо з мікрофона використовується <strong>лише поки ви безпосередньо у голосовій вправі</strong> і ніколи не зберігається й не вивантажується нами.</p>
+<h2>3a. Ваш голос</h2>
+<p>Застосунок слухає <strong>лише під час голосової вправи, яку ви почали</strong>. У занятті «Вільні руки» він слухає і з вимкненим екраном, доки заняття не закінчиться або ви його не зупините; весь цей час видно сповіщення. Що відбувається зі звуком, залежить від вправи:</p>
 <ul>
-    <li><strong>Офлайн-розпізнавач (за замовчуванням, коли доступний):</strong> застосунок одноразово завантажує невелику відкриту модель Vosk (~40 МБ) з alphacephei.com, після чого все розпізнавання відбувається повністю на пристрої. Аудіо не покидає пристрій.</li>
-    <li><strong>Системний розпізнавач (резерв):</strong> поки офлайн-модель не завантажилась, застосунок використовує вбудований сервіс speech-to-text вашого пристрою (на більшості телефонів — Google). У такому разі аудіо обробляється цим системним сервісом за його власною політикою. Ми не отримуємо і не зберігаємо аудіо.</li>
-    <li>Розпізнавання працює лише коли ви починаєте голосову вправу, і зупиняється з її завершенням.</li>
+    <li><strong>AI перевіряє, як ви сказали</strong> (повторення за диктором, клініка вимови, «скажи ще раз» після діалогу, «Вільні руки»; лише з інтернетом): застосунок записує одну коротку відповідь і надсилає запис через наш сервер до Google Gemini разом із текстом, який треба було сказати. Наш сервер запису не зберігає. Google може зберігати його обмежений час, як описано в §3. Результат (які слова вийшли правильно) залишається в застосунку.</li>
+    <li><strong>Мовлення в текст, офлайн-розпізнавач:</strong> застосунок одноразово завантажує невелику відкриту модель Vosk (~40 МБ) з alphacephei.com. Звук не покидає пристрій.</li>
+    <li><strong>Мовлення в текст, системний розпізнавач:</strong> доки цю модель не завантажено або там, де вона не використовується, це робить сервіс вашого пристрою (на більшості телефонів — Google) за власною політикою. Ми звуку не отримуємо.</li>
 </ul>
+<p>Щоб голос не надсилався до AI, не користуйтеся цими вправами або не давайте дозволу на мікрофон: решта застосунку працюватиме.</p>
 
 <h2>3b. Необовʼязковий пошук зображень (Unsplash)</h2>
 <p>Якщо ви ввели власний ключ Unsplash, застосунок може підвантажити ілюстративне фото для слова, надіславши це одне слово як пошуковий запит до Unsplash (api.unsplash.com) по HTTPS. Без ключа запити зображень не виконуються. Жодних інших даних до Unsplash ми не надсилаємо.</p>
@@ -234,9 +290,9 @@
 
 <h2>5. Дозволи</h2>
 <ul>
-    <li><strong>Інтернет:</strong> для звернення до обраного хмарного AI-провайдера, завантаження офлайн-моделей, синхронізації даних, якщо ви увійшли (§6a), і надсилання звітів про збої (§6). Щоб зрозуміти, чи є інтернет, застосунок час від часу відкриває стандартну адресу перевірки зв'язку Google (gstatic.com/generate_204); жодних даних про вас при цьому не передається.</li>
+    <li><strong>Інтернет:</strong> для звернення до обраного хмарного AI-провайдера, завантаження офлайн-моделей, синхронізації даних, якщо ви увійшли (§6a), надсилання звітів про збої (§6) і, якщо ви погодились, статистики (§6b). Щоб зрозуміти, чи є інтернет, застосунок час від часу відкриває стандартну адресу перевірки зв'язку Google (gstatic.com/generate_204); жодних даних про вас при цьому не передається.</li>
     <li><strong>Камера:</strong> тільки для фото тексту (домашка, конспекти, сторінки підручника), щоб розпізнати текст: з інтернетом — AI через наш сервер, без інтернету — на пристрої через Google ML Kit (див. §2, §3).</li>
-    <li><strong>Мікрофон (запис аудіо):</strong> тільки для практики мовлення та roleplay, поки активна голосова вправа. Як транскрибується мовлення — див. §3a.</li>
+    <li><strong>Мікрофон (запис аудіо):</strong> лише під час голосової вправи, зокрема в занятті «Вільні руки» з вимкненим екраном. Куди йде звук — див. §3a.</li>
     <li><strong>Сховище / зображення:</strong> тільки для читання файлів, які ви свідомо обираєте для імпорту.</li>
     <li><strong>Сповіщення:</strong> для нагадувань про повторення та прогрес.</li>
     <li><strong>Фоновий сервіс:</strong> щоб довгі операції (завантаження моделі, прелоад уроків, групування слів) не переривались у фоні.</li>
@@ -249,21 +305,36 @@
 <ul>
     <li>Stack trace збою і технічний журнал самого застосунку за останні хвилини перед ним</li>
     <li>Назви кількох останніх відкритих екранів</li>
-    <li>Модель пристрою, версію Android, версію застосунку, мову інтерфейсу, рівень і тип мережі</li>
+    <li>Модель пристрою, версії Android і застосунку, розмір екрана, памʼять, заряд батареї, тип мережі, мову, рівень, обраного AI-провайдера і чи ви увійшли в акаунт</li>
     <li>Випадковий ідентифікатор встановлення, згенерований застосунком; якщо ви увійшли для хмарної синхронізації — також ідентифікатор акаунта</li>
 </ul>
 <p>Звіти не містять вашого словника, конспектів, імпортованих файлів, фото, API-ключів чи даних профілю. Технічний журнал призначений для налагодження і не зберігає ваш контент навмисно, але зрідка може містити фрагмент тексту, який застосунок обробляв у момент помилки.</p>
-<p>Звіти використовуються лише для виправлення помилок і видаляються через 90 днів. Вимкнути їх можна будь-коли: Налаштування → Дані і приватність → Надсилати звіти про збої.</p>
+<p>Звіти використовуються лише для виправлення помилок. Вимкнути їх можна будь-коли: Налаштування → 🔒 Дані → Надсилати звіти про збої. Цей вимикач не залежить від вимикача статистики.</p>
 
-<h2>6b. Статистика використання</h2>
-<p>Коли AI працює через наш сервер, застосунок надсилає нам трохи інформації про використання, щоб ми бачили, як учні ним користуються і скільки коштує його робота: раз на день — ваш рівень, мову інтерфейсу й мову вивчення, версію застосунку й модель пристрою; і короткі події на кшталт «застосунок відкрито» чи «урок завершено» (з результатом і кількістю вправ). Для кожного AI-запиту сервер записує модель, кількість токенів, час і тип (текст, фото чи голос) — але не вміст запиту чи відповіді. Статистика ніколи не містить ваших текстів, відповідей, слів, конспектів чи фото. Вона повʼязана з вашим акаунтом або з анонімною сесією, яку створює застосунок, і вимикається разом зі звітами про збої: Налаштування → Дані і приватність → Надсилати звіти про збої. Під час бета-тесту застосунок може двічі (на 3-й і 7-й день) попросити оцінку зірками й дві необовʼязкові короткі відповіді; вони надсилаються лише якщо ви натиснете «Надіслати».</p>
+<h2>6b. Статистика використання (лише за вашою згодою)</h2>
+<p>Під час першого запуску або після оновлення застосунок питає, чи хочете ви допомогти його покращити. <strong>Доки ви не натиснули «Допомогти», а також якщо натиснули «Не зараз», статистика використання не записується й не надсилається.</strong> Linka в обох випадках працює однаково. Якщо ви погодились, ми отримуємо:</p>
+<ul>
+    <li><strong>Заняття:</strong> який урок, історію чи вправу ви почали, закінчили або залишили і на якому кроці; результат у відсотках; скільки це тривало; результат тесту рівня; показані підказки й довгі очікування.</li>
+    <li><strong>Підсумки за день:</strong> хвилини в застосунку, кількість входів, хвилини й частку правильних відповідей на кожному екрані та екран, з якого ви вийшли. Годин, коли ви користувалися застосунком, ми не надсилаємо, але сервер записує час, коли отримав кожен запис.</li>
+    <li><strong>Коли ви були в застосунку востаннє:</strong> одне значення, яке перезаписується приблизно раз на 5 хвилин, поки застосунок відкрито.</li>
+    <li><strong>Скільки й як часто ви вчитеся:</strong> із цих записів сервер рахує для вашого акаунта дні з Linka, загальні хвилини й завершені уроки. Ми дивимося на це, щоб розуміти, що допомагає людям не кидати навчання, а не щоб добирати вам пропозиції.</li>
+    <li><strong>Ваш рівень</strong> на момент згоди й приблизно через місяць.</li>
+    <li><strong>Звідки встановлено Linka:</strong> мітки посилання на Google Play, за яким ви прийшли, якщо вони були, і дата встановлення.</li>
+    <li><strong>Технічні дані:</strong> модель телефона, версія Android, версія застосунку та її оновлення, мова інтерфейсу й мова вивчення.</li>
+    <li><strong>Номери, які повʼязують записи:</strong> номер акаунта (вхід через Google або акаунт без імені, який застосунок створює сам), випадковий номер встановлення, створений застосунком, і номер кожного запуску. Це не апаратні ідентифікатори телефона. Номер встановлення зникає разом із застосунком.</li>
+</ul>
+<p><strong>У статистиці ніколи немає:</strong> ваших текстів і відповідей, слів, конспектів, розмов, голосу, фото, контактів, місця. Ми не визначаємо ваше місце за IP-адресою.</p>
+<p><strong>Мета й підстава:</strong> бачити, що вчить добре, де люди зупиняються і на яких телефонах щось ламається. Підстава — ваша згода. <strong>Змінити рішення можна будь-коли:</strong> Налаштування → 🔒 Дані → Допомагати зробити Linka кращою. Збір припиняється одразу, а ще не надіслані записи видаляються з телефона. Те, що вже надіслано з вашого акаунта, видаляється з нашого сервера одночасно або щойно телефон буде в мережі. Записи акаунта, яким ви на цьому телефоні більше не користуєтесь, видаляються, коли минуть їхні 90 днів.</p>
+<p>Ми не питаємо згоди й не збираємо статистику, якщо в профілі вказано вік до 16 років, а також у режимі «Вчуся на слух».</p>
+<p><strong>Опитування:</strong> під час бета-тесту застосунок може двічі (на 3-й і 7-й день) попросити оцінку зірками й дві необовʼязкові короткі відповіді. Вони надсилаються лише після натискання «Надіслати», навіть якщо статистику вимкнено.</p>
+<p><strong>Бібліотеки Google у застосунку:</strong> ML Kit (читання тексту з фото й рукопису на пристрої) надсилає Google технічні дані про свою роботу: модель пристрою, версію застосунку, швидкість, помилки й номер встановлення, який, за словами Google, не визначає людину. Play Integrity перед запитами до AI перевіряє через Google, що застосунок справжній і не змінений; наш сервер зберігає результат останньої перевірки. Вимикач статистики на це не впливає.</p>
 
 <h2>6c. Звіти, які ви надсилаєте самі</h2>
 <ul>
     <li><strong>🚩 Поскаржитись на відповідь AI:</strong> якщо відповідь AI здається хибною чи образливою, ви можете на неї поскаржитись. Скарга містить обрану вами причину, ваш необовʼязковий коментар і текст цієї відповіді AI. Надсилається лише після натискання «Надіслати».</li>
-    <li><strong>🐞 Кнопка звіту про помилку (лише тестові збірки):</strong> у збірках для бета-тестування кнопка 🐞 дає тестерам надіслати звіт. Він містить знімок екрана, на якому ви були, ваш опис і технічні дані (модель пристрою, версії Android і застосунку, памʼять, тип мережі, налаштування застосунку на кшталт рівня й AI-провайдера, назви останніх відкритих екранів). Надсилається лише після натискання «Надіслати». У публічній версії цієї кнопки немає.</li>
+    <li><strong>🐞 Кнопка звіту про помилку (лише тестові збірки):</strong> у збірках для бета-тестування кнопка 🐞 дає тестерам надіслати звіт. Він містить знімок екрана, на якому ви були, ваш опис, зображення, які ви самі додали з галереї, і технічні дані (модель пристрою, версії Android і застосунку, памʼять, тип мережі, налаштування застосунку на кшталт рівня й AI-провайдера, назви останніх відкритих екранів). Надсилається лише після натискання «Надіслати». У публічній версії цієї кнопки немає.</li>
 </ul>
-<p>Ці звіти зберігаються на нашому сервері (Supabase, регіон ЄС), використовуються лише для виправлення проблем і покращення застосунку і видаляються через 90 днів.</p>
+<p>Ці звіти зберігаються на нашому сервері (Supabase, регіон ЄС) і використовуються лише для виправлення проблем і покращення застосунку.</p>
 
 <h2>6a. Необовʼязкова хмарна синхронізація (вхід через Google)</h2>
 <p>Хмарна синхронізація <strong>вимкнена, доки ви не увійдете</strong> на картці «Акаунт і дані» вгорі Налаштувань. Якщо ви входите через Google-акаунт:</p>
@@ -277,22 +348,39 @@
 
 <h2>7. Зберігання і безпека</h2>
 <ul>
-    <li>Дані юзера зберігаються локально на пристрої; у хмару вони копіюються лише якщо ви ввімкнули хмарну синхронізацію (розділ 6a).</li>
+    <li>Навчальні дані зберігаються на пристрої; у хмару вони копіюються лише якщо ви ввімкнули хмарну синхронізацію (розділ 6a).</li>
     <li>API-ключі шифруються AES-256-GCM, з ключем в Android Keystore (з апаратною підтримкою де доступно).</li>
     <li>Системний бекап Android вимкнено, тож ваші дані не вивантажуються в Google Drive автоматично. Єдина хмарна копія: необовʼязкова синхронізація з розділу 6a.</li>
     <li>Видалення застосунку видаляє всі локальні дані.</li>
 </ul>
 
-<h2>8. Діти</h2>
-<p>Застосунок не призначений для дітей до 13 років. AI-чат може генерувати контент, неприйнятний для молодшої аудиторії. Якщо застосунком користується дитина — рекомендується нагляд батьків. Ми свідомо не збираємо персональних даних від дітей до 13.</p>
+<h2>7a. Скільки ми зберігаємо дані на сервері</h2>
+<table>
+<tr><th>Дані</th><th>Строк</th></tr>
+<tr><td>Статистика використання й відповіді опитування</td><td>90 днів, далі лише підсумки за день без номерів акаунта й встановлення</td></tr>
+<tr><td>Рівень, мова, модель телефона, коли ви були востаннє, скільки всього днів, хвилин і уроків</td><td>поки ви користуєтесь Linka і ще 90 днів після останнього разу; далі лише підсумки за день без номерів акаунта й встановлення</td></tr>
+<tr><td>Звіти про збої та звіти, які ви надіслали самі</td><td>90 днів</td></tr>
+<tr><td>Журнал запитів до AI (без вмісту)</td><td>60 днів, далі лише підсумки й витрати за день без номерів акаунтів</td></tr>
+<tr><td>Журнал запитів картинок, результат перевірки застосунку</td><td>90 днів; підсумки й витрати на картинки за день лишаються без номерів акаунтів</td></tr>
+<tr><td>Акаунти без імені, які створив застосунок</td><td>видаляються приблизно через 90 днів без використання</td></tr>
+<tr><td>Google-акаунт і хмарні копії</td><td>доки ви їх не видалите</td></tr>
+<tr><td>Спільні картинки до слів (§3d)</td><td>без строку; з вами не повʼязані</td></tr>
+</table>
+<p>Якщо ви видалите акаунт, звіти й журнал запитів картинок, які вже є на сервері, залишаться до кінця свого строку з цієї таблиці. Наш хостинг також недовго зберігає технічні журнали, у яких може бути IP-адреса.</p>
 
-<h2>9. Ваші права</h2>
+<h2>8. Діти</h2>
+<p>Linka — застосунок для вивчення мов для широкого кола людей, він не призначений спеціально для дітей. Функції, де ШІ відповідає наживо (чат, розмови, вправи на замовлення), розраховані на людей від 18 років: ШІ може створити вміст, який не підходить молодшим. Режим «Вчуся на слух» працює на готових уроках, картинках і озвучці, без живого ШІ, доки людина сама не ввімкне чат. Ми свідомо не збираємо персональних даних дітей до 13 років; якщо вважаєте, що дитина надіслала нам дані, напишіть, і ми їх видалимо. Статистику про дітей не збираємо (§6b).</p>
+
+<h2>9. Ваші права й наші підстави</h2>
+<p>За ваші дані відповідає Ілля Собцко (контакт нижче). Підстави: ваша <strong>згода</strong> для статистики; <strong>послуга, яку ви попросили,</strong> коли AI відповідає, перевіряє голос або синхронізує дані; наш <strong>законний інтерес</strong> у тому, щоб застосунок працював і ним не зловживали, для звітів про збої, лімітів і перевірки застосунку.</p>
 <ul>
-    <li><strong>Доступ і експорт:</strong> Settings → Експорт містить ваш профіль і словник для скачування.</li>
-    <li><strong>Видалення:</strong> Settings → Профіль → Видалити профіль або видалення застосунку (локальні дані). Хмарні дані: Налаштування → «Акаунт і дані» → Резервна копія → Видалити з хмари, або напишіть нам.</li>
-    <li><strong>Відмова від звітів про збої:</strong> Налаштування → Дані і приватність → Надсилати звіти про збої.</li>
-    <li><strong>Зупинка хмарного AI:</strong> перейти в on-device режим у Settings → AI-провайдер.</li>
+    <li><strong>Відкликати згоду</strong> на статистику: Налаштування → 🔒 Дані → Допомагати зробити Linka кращою.</li>
+    <li><strong>Доступ і експорт:</strong> Налаштування → 🔒 Дані → Експортувати дані.</li>
+    <li><strong>Видалення:</strong> на пристрої — видаліть профіль або застосунок. На сервері — Налаштування → Резервна копія → Видалити з хмари або напишіть нам. Якщо ви не входили через Google, надішліть номер із Налаштування → 🔒 Дані: без нього ми не знаємо, які записи ваші.</li>
+    <li><strong>Вимкнути звіти про збої:</strong> Налаштування → 🔒 Дані → Надсилати звіти про збої.</li>
+    <li>Також можна попросити виправити дані, надати їх копію, обмежити використання або припинити його там, де ми спираємось на законний інтерес. Відповідаємо протягом місяця. Ви можете поскаржитися до органу захисту даних своєї країни.</li>
 </ul>
+<p><strong>Хто отримує дані:</strong> Supabase (наш сервер, регіон ЄС), Google (AI, вхід, перевірка застосунку, ML Kit), OpenAI і Anthropic (запасний AI). Вони працюють для нас за своїми умовами обробки даних. Більше нікому ми ваші дані не передаємо, якщо цього не вимагає закон.</p>
 
 <h2>10. Зміни</h2>
 <p>Ми можемо оновлювати цю Політику. Зміни публікуються на цій сторінці з оновленою датою чинності. Про істотні зміни ми повідомимо в самому застосунку.</p>
